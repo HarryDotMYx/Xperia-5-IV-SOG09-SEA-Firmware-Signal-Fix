@@ -1,0 +1,80 @@
+BACKUP XPERIA 5 IV (SOG09) - 7 Disember 2026
+=============================================
+
+Phone ini asalnya SOG09 (Jepun, au/KDDI). Susunan yang BERFUNGSI sekarang:
+  - Sistem Android : SEA XQ-CQ72 64.2.A.2.272 (tiada bloatware au/KDDI)
+  - Partition oem  : KDDI SOG09 64.2.D.2.261 (profil radio K4 + jadual antena SOG09)
+  - Modem          : SEA
+
+PENTING: oem SEA memang tak serasi dengan hardware SOG09. Dengan oem SEA,
+radio akan mati (RF_HARDWARE_ISSUE, tiada signal langsung). Jangan flash
+oem SEA. Pakej dalam folder ini dah guna oem KDDI.
+
+Kesan sampingan oem KDDI (normal, tak perlu risau):
+  - About phone tunjuk model "SOG09" dan versi "64.2.D.2.261" (hanya label)
+  - Bahasa default Jepun bila setup baru (tukar ke English/Melayu dalam setup)
+
+
+ISI FOLDER
+----------
+FIRMWARE_SIAP_FLASH_SEA-272_oemK4\
+    Pakej siap-flash dengan newflasher. Fail persist sengaja TIDAK disertakan
+    (supaya kalibrasi fingerprint/sensor phone sendiri tak ditimpa).
+    SHA256SUMS.txt = hash semua fail (untuk semak fail tak rosak).
+
+backup_partition_unik\
+    Salinan partition yang unik untuk phone INI sahaja (TA, fsg, modemst1/2,
+    persist, keystore dan lain-lain), diambil guna root pada 7/12/2026.
+    JANGAN pulihkan kecuali betul-betul perlu, dan hanya dengan bantuan
+    orang yang faham. Menulis TA/fsg yang salah boleh merosakkan phone.
+
+ta_dump_newflasher\
+    Backup TA (trim area) yang dibuat oleh newflasher semasa flash.
+
+bloatware_dibuang_20261207.txt
+    Senarai app yang dibuang dan cara pulihkannya.
+
+
+CARA FLASH SEMULA (kalau phone bermasalah)
+------------------------------------------
+AMARAN: semua data dalam phone akan dipadam. Backup gambar/fail dulu.
+
+1. Pastikan driver Sony dah dipasang di PC. Kalau PC baru, pasang
+   Sony_Mobile_Software_Update_Drivers_x64_Setup.msi (ada dalam folder ini).
+2. Matikan phone sepenuhnya.
+3. Tahan butang Volume Down, kemudian cucuk kabel USB (dah bersambung ke PC).
+   Lepaskan bila LED jadi HIJAU. Skrin kekal gelap, itu normal.
+4. Buka folder FIRMWARE_SIAP_FLASH_SEA-272_oemK4 dan double-click newflasher.exe.
+5. Jawab soalan newflasher (taip, kemudian tekan Enter):
+       GordonGate flash driver ............ n
+       dump trim area ..................... y
+       keep userdata? ..................... n   (flash bersih)
+       understand the risk (kalau ditanya)  y
+6. Tunggu sampai keluar "End." Jangan cabut kabel sebelum itu.
+7. Tutup newflasher, cabut kabel, hidupkan phone.
+8. Boot pertama: signal mungkin TIADA, kerana modem tengah bina semula
+   tetapan. RESTART phone sekali, dan signal sepatutnya keluar.
+9. Lepas setup, buang bloatware semula ikut bloatware_dibuang_20261207.txt
+   (guna: adb shell pm uninstall --user 0 <nama.pakej>).
+
+
+JANGAN
+------
+- Jangan terima update sistem Sony/KDDI. Ia mungkin cuba pasang update KDDI
+  atau pulihkan oem SEA, dan signal boleh hilang.
+- Jangan flash fail persist dari mana-mana firmware.
+- Jangan flash firmware SEA penuh (dengan oem SEA). Signal akan mati.
+
+
+KALAU SEMUA GAGAL
+-----------------
+Flash penuh firmware asal KDDI (SOG09 64.2.D.2.261). Signal pasti pulih,
+tapi app au/KDDI akan kembali. Firmware itu ada di:
+    D:\xPERIA\SOG09_KDDI_JP_64.2.D.2.261
+(Masukkan newflasher.exe, keluarkan persist_*.sin, kemudian flash macam di atas.)
+
+
+CADANGAN
+--------
+Salin SELURUH folder ini (dan folder SOG09_KDDI_JP_64.2.D.2.261) ke drive luar
+atau cloud. Kalau disk PC rosak, backup ini pun hilang.

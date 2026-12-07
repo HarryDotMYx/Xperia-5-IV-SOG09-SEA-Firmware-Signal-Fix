@@ -1,0 +1,47 @@
+# ============================================================
+# WHITELIST: ignore everything, then allow only safe docs.
+# Anything new added to this folder stays out of git by default.
+# ============================================================
+*
+
+# --- Allowed (documentation only, no device data) ---
+!.gitignore
+!README.md
+!BACA_SAYA.txt
+!bloatware_dibuang_20261207.txt
+
+# ============================================================
+# Extra safety net. These already fall under "*" above, but stay
+# blocked even if someone edits the whitelist by mistake.
+# ============================================================
+
+# Device-unique data (TA/DRM keys, IMEI, keystore, calibration).
+# Never publish: it cannot be taken back once leaked.
+backup_partition_unik/
+backup_partition*/
+ta_dump_newflasher/
+tadump/
+*.ta
+*.img
+*.bin
+*.enc
+*.avbpubkey
+flash_session
+
+# Sony firmware and tools (copyrighted, large). Link to them instead.
+FIRMWARE_SIAP_FLASH*/
+*.sin
+*.zip
+*.rar
+*.7z
+*.exe
+*.msi
+*.apk
+SHA256SUMS*.txt
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*~

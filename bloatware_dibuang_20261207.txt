@@ -1,0 +1,29 @@
+# App dibuang dari Xperia (user 0) pada 2026-12-07
+# Pulihkan satu app: adb shell cmd package install-existing <nama.pakej>
+
+com.facebook.appmanager  # Success
+com.facebook.services  # Success
+com.facebook.system  # Success
+com.android.tidal.campaigninstaller  # Success
+com.altice.android.myapps  # Success
+com.orange.aura.oobe  # Success
+com.orange.update  # Success
+com.sfr.android.sfrjeux  # Success
+com.sonymobile.retaildemo  # Success
+jp.co.sony.mc.sog09.onlinemanual  # Success
+com.sonyericsson.idd.agent  # Success
+com.sonymobile.gotaidd.service  # Success
+com.sonyericsson.music  # Success
+com.sonymobile.gameenhancer  # Success
+com.sonymobile.gameenhancer.api  # Success
+com.sonymobile.gameenhancer.browser  # Success
+com.sonymobile.gameenhancer.monitor  # Success
+com.sonymobile.sidesenseapp  # Success
+com.sonymobile.sidesenseapp.monitor  # Success
+jp.co.sony.threesixtyra.settings  # Success
+jp.co.sony.threesixtyra.system  # Success
+com.sonymobile.dualshockmanager  # Success
+com.sonymobile.moviecreator  # Success
+com.sonymobile.updatecenter.overlay.kddi.gota  # Success
+com.sonymobile.updatecenter.config.autoinstall  # Success
+com.sonyericsson.androidapp.sehome  # Success  (Xperia Lounge; app di /data, pasang semula dari Play Store kalau install-existing gagal)
