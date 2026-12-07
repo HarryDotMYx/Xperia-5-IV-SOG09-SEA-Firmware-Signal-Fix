@@ -45,3 +45,10 @@ desktop.ini
 .DS_Store
 *.tmp
 *~
+
+# ============================================================
+# Release helpers (safe: a script and hash lists only).
+# Listed last so the safety net above does not block them.
+# ============================================================
+!join-and-verify.ps1
+!SHA256SUMS-release.txt

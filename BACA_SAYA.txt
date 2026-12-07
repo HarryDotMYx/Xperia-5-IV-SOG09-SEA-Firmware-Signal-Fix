@@ -15,8 +15,24 @@ Kesan sampingan oem KDDI (normal, tak perlu risau):
   - Bahasa default Jepun bila setup baru (tukar ke English/Melayu dalam setup)
 
 
-ISI FOLDER
-----------
+MUAT TURUN PAKEJ FLASH (dari GitHub Releases)
+---------------------------------------------
+Pakej siap-flash (~4.8 GB) ada di halaman Releases repo GitHub, dipecah
+jadi 3 bahagian (had GitHub 2 GB setiap fail).
+1. Muat turun SEMUA fail ini ke satu folder kosong:
+     FIRMWARE_SIAP_FLASH_SEA-272_oemK4.zip.001
+     FIRMWARE_SIAP_FLASH_SEA-272_oemK4.zip.002
+     FIRMWARE_SIAP_FLASH_SEA-272_oemK4.zip.003
+     SHA256SUMS-release.txt
+     join-and-verify.ps1
+2. Klik kanan join-and-verify.ps1 > "Run with PowerShell".
+3. Skrip akan semak, gabung, ekstrak dan sahkan 44 fail firmware.
+   Kalau keluar "HASH MISMATCH", muat turun semula bahagian itu.
+Firmware hak cipta Sony. Hanya untuk pemilik Xperia 5 IV SOG09.
+
+
+ISI FOLDER (backup di PC, bukan semua ada di GitHub)
+----------------------------------------------------
 FIRMWARE_SIAP_FLASH_SEA-272_oemK4\
     Pakej siap-flash dengan newflasher. Fail persist sengaja TIDAK disertakan
     (supaya kalibrasi fingerprint/sensor phone sendiri tak ditimpa).
@@ -40,7 +56,9 @@ CARA FLASH SEMULA (kalau phone bermasalah)
 AMARAN: semua data dalam phone akan dipadam. Backup gambar/fail dulu.
 
 1. Pastikan driver Sony dah dipasang di PC. Kalau PC baru, pasang
-   Sony_Mobile_Software_Update_Drivers_x64_Setup.msi (ada dalam folder ini).
+   Sony_Mobile_Software_Update_Drivers_x64_Setup.msi (ada dalam folder backup),
+   atau jalankan newflasher.exe sekali dan jawab "y" pada soalan GordonGate
+   untuk menghasilkan fail .msi itu.
 2. Matikan phone sepenuhnya.
 3. Tahan butang Volume Down, kemudian cucuk kabel USB (dah bersambung ke PC).
    Lepaskan bila LED jadi HIJAU. Skrin kekal gelap, itu normal.
